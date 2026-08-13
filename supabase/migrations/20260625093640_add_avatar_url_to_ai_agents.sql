@@ -1,0 +1,1 @@
+ALTER TABLE ai_agents ADD COLUMN IF NOT EXISTS avatar_url text;

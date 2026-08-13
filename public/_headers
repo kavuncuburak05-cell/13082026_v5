@@ -1,0 +1,6 @@
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), microphone=*, camera=(self)
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob: https://elevenlabs.io https://cdn.jsdelivr.net https://unpkg.com https://*.daily.co https://*.vapi.ai https://cdn.synthesia.io; script-src-elem 'self' 'unsafe-inline' blob: https://elevenlabs.io https://cdn.jsdelivr.net https://unpkg.com https://*.daily.co https://*.vapi.ai https://cdn.synthesia.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https: http:; connect-src 'self' https: wss: blob:; frame-src 'self' blob: https://elevenlabs.io https://*.daily.co https://*.vapi.ai https://www.youtube.com https://player.vimeo.com https://*.supabase.co https://share.synthesia.io https://*.synthesia.io; media-src 'self' blob: https: mediastream:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'

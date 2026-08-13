@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abonelik ürün ve satış</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #121210;
+      --surface: #1c1c18;
+      --border: #2e2e28;
+      --text: #e8e6e1;
+      --muted: #8a877c;
+      --accent: #e07a5f;
+      --accent-dim: #c4614a;
+      --success: #6a9f7c;
+      --danger: #c17b7b;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "DM Sans", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 20% -10%, rgba(224, 122, 95, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 20%, rgba(106, 159, 124, 0.06), transparent);
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    header {
+      margin-bottom: 2.75rem;
+      transform: rotate(-0.4deg);
+    }
+    header h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 36rem;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    article.step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1.35rem 1.5rem 1.5rem;
+      position: relative;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+    }
+    article.step::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -0.65rem;
+      left: 1.25rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    article.step h2 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+      font-weight: 500;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+    textarea { min-height: 4rem; resize: vertical; }
+
+    button.primary {
+      margin-top: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    button.primary:hover { background: var(--accent-dim); }
+    button.primary:active { transform: scale(0.98); }
+    button.primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    button.danger {
+      margin-top: 0.5rem;
+      padding: 0.75rem 1.25rem;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    button.danger:hover {
+      background: rgba(193, 123, 123, 0.15);
+      color: #e0a0a0;
+    }
+
+    h3.sub {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 1.25rem 0 0.5rem;
+      color: var(--muted);
+    }
+
+    .readonly-box {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 0.6rem 0.75rem;
+      border-radius: 2px;
+      border: 1px dashed var(--border);
+      word-break: break-all;
+      min-height: 2.5rem;
+    }
+    .readonly-box strong { color: var(--success); font-weight: 600; }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
+    .out {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 0.75rem;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, monospace;
+      color: #b5b3a8;
+    }
+    .out.ok { border-color: rgba(106, 159, 124, 0.45); }
+    .out.err { border-color: rgba(193, 123, 123, 0.5); }
+
+    .pay-link {
+      display: inline-block;
+      margin-top: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-dim);
+    }
+    .pay-link:hover { color: #f0a090; }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+      background: var(--border);
+      color: var(--muted);
+      margin-left: 0.35rem;
+      vertical-align: middle;
+    }
+
+    table.stats {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+    }
+    table.stats th,
+    table.stats td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+    table.stats th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    table.stats td.num {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      font-weight: 600;
+      color: var(--success);
+    }
+    table.stats tr:hover td { background: rgba(224, 122, 95, 0.06); }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    .toolbar label.row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0;
+      color: var(--text);
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .toolbar input[type="checkbox"] { width: auto; accent-color: var(--accent); }
+    .toolbar select { max-width: 8rem; }
+
+    .callout {
+      margin: 0.75rem 0 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: rgba(224, 122, 95, 0.1);
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .callout strong { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Abonelik mağazası</h1>
+      <p>iyzico abonelik API’si: ürünleri ve abone sayılarını özetleyebilir; yeni satış için ürün → plan → ödeme adımlarını kullanın. Gateway imzayı ekler.</p>
+    </header>
+
+    <div class="steps">
+      <article class="step" id="ozet" data-step="Özet">
+        <h2>Ürünler ve abone sayısı <span class="badge">GET products + search subscriptions</span></h2>
+        <p class="hint" style="margin-top:0;">iyzico panelindeki abonelik ürünleri listelenir; abonelik kayıtları seçtiğiniz kritere göre sayfalanır ve <strong>ürün referansına</strong> göre gruplanır. Varsayılan: yalnızca <strong>ACTIVE</strong> abonelikler.</p>
+        <div class="toolbar">
+          <button type="button" class="primary" id="btn-load-stats" style="margin-top:0;">Tabloyu yenile</button>
+          <label class="row">
+            <input type="checkbox" id="stats-active-only" checked />
+            Sadece ACTIVE abonelikleri say
+          </label>
+          <div>
+            <label for="stats-page-size" style="margin:0;">Sayfa boyutu</label>
+            <select id="stats-page-size">
+              <option value="20">20</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint" id="stats-meta"></p>
+        <div style="overflow-x:auto;">
+          <table class="stats">
+            <thead>
+              <tr>
+                <th>Ürün</th>
+                <th>Referans</th>
+                <th>Abonelik adedi</th>
+              </tr>
+            </thead>
+            <tbody id="stats-table-body">
+              <tr><td colspan="3" style="color:var(--muted);">Henüz yüklenmedi</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="out" id="out-stats" style="max-height:140px;"></pre>
+      </article>
+
+      <article class="step" data-step="1">
+        <h2>Ürün oluştur <span class="badge">POST /v2/subscription/products</span></h2>
+        <div class="callout">
+          <strong>errorCode 100001 / «Sistem hatası»:</strong> Çoğu sandbox üye işyerinde <strong>abonelik (subscription) ürünü</strong> varsayılan olarak kapalıdır. Normal ödeme çalışır; bu uçlar için iyzico’nun hesabınızda aboneliği açması gerekir.
+          <a class="pay-link" style="margin-left:0.25rem;display:inline;" href="mailto:entegrasyon@iyzico.com?subject=Sandbox%20abonelik%20API%20a%C3%A7ma%20talebi">entegrasyon@iyzico.com</a>
+          üzerinden «Abonelik API / subscription» etkinleştirme talep edin.
+        </div>
+        <div class="grid">
+          <div>
+            <label for="p-name">Ürün adı</label>
+            <input id="p-name" type="text" placeholder="Örn. Premium üyelik" value="Premium üyelik" />
+          </div>
+          <div>
+            <label for="p-desc">Açıklama</label>
+            <textarea id="p-desc" placeholder="Kısa açıklama">Aylık erişim paketi</textarea>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-product">Ürünü oluştur</button>
+        <p class="hint" id="hint-product"></p>
+        <p class="hint" id="hint-product-mail" style="display:none;">iyzico’ya mailde kullanmak için aşağıdaki JSON’un tamamını kopyalayabilirsiniz (istemci isteği + HTTP durumu + API yanıtı).</p>
+        <div class="readonly-box" id="box-product-ref"><strong>Ürün referansı</strong> henüz oluşmadı</div>
+        <pre class="out" id="out-product"></pre>
+      </article>
+
+      <article class="step" data-step="1b">
+        <h2>Ürün güncelle / sil <span class="badge">POST …/products/{ref} · DELETE …/products/{ref}</span></h2>
+        <p class="hint" style="margin-top:0;">Dökümanla uyumlu: güncelleme gövdede <code>locale</code>, <code>conversationId</code>, <code>name</code>, <code>description</code>. Silmede ürüne bağlı plan olmamalıdır.</p>
+        <div>
+          <label for="p-manage-ref">Ürün referans kodu <span class="badge">productReferenceCode</span></label>
+          <input id="p-manage-ref" type="text" placeholder="08159c1d-6fe9-4934-8a55-e191bd4119e0" />
+          <p class="hint">Boş bırakırsanız en son «Ürün oluştur» ile gelen referans kullanılır.</p>
+        </div>
+
+        <h3 class="sub">Ürün güncelleme</h3>
+        <div class="grid grid-2">
+          <div>
+            <label for="p-update-name">Yeni ürün adı</label>
+            <input id="p-update-name" type="text" placeholder="Güncel ad" />
+          </div>
+          <div>
+            <label for="p-update-desc">Yeni açıklama</label>
+            <textarea id="p-update-desc" placeholder="Yeni açıklama"></textarea>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-product-update">Ürünü güncelle</button>
+        <pre class="out" id="out-product-update"></pre>
+
+        <h3 class="sub">Ürün silme</h3>
+        <p class="hint">Plan bağlıysa iyzico silmeye izin vermez.</p>
+        <button type="button" class="danger" id="btn-product-delete">Ürünü kalıcı olarak sil</button>
+        <pre class="out" id="out-product-delete"></pre>
+      </article>
+
+      <article class="step" data-step="2">
+        <h2>Ödeme planı (pricing plan) <span class="badge">v2/subscription/…</span></h2>
+        <p class="hint" style="margin-top:0;">Ürün kodu: son oluşturulan ürün veya «Ürün güncelle / sil» bölümündeki referans. Dökümandaki alan adları ve uçlar kullanılır.</p>
+
+        <h3 class="sub">Ödeme planı oluşturma</h3>
+        <p class="hint"><code>POST /v2/subscription/products/{productReferenceCode}/pricing-plans</code> — gövde: locale, conversationId, name, price, currencyCode, paymentInterval, planPaymentType, paymentIntervalCount, trialPeriodDays, recurrenceCount (isteğe bağlı).</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="plan-name">name</label>
+            <input id="plan-name" type="text" value="Aylık Plan" />
+          </div>
+          <div>
+            <label for="plan-price">price</label>
+            <input id="plan-price" type="number" step="0.01" min="0.01" value="99.99" />
+          </div>
+          <div>
+            <label for="plan-currency">currencyCode</label>
+            <select id="plan-currency">
+              <option value="TRY" selected>TRY</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </div>
+          <div>
+            <label for="plan-payment-interval">paymentInterval</label>
+            <select id="plan-payment-interval">
+              <option value="DAILY">DAILY</option>
+              <option value="WEEKLY">WEEKLY</option>
+              <option value="MONTHLY" selected>MONTHLY</option>
+              <option value="YEARLY">YEARLY</option>
+            </select>
+          </div>
+          <div>
+            <label for="plan-interval-count">paymentIntervalCount</label>
+            <input id="plan-interval-count" type="number" min="1" value="1" />
+            <p class="hint">Örn. 2 + WEEKLY → 2 haftada bir</p>
+          </div>
+          <div>
+            <label for="plan-payment-type">planPaymentType</label>
+            <select id="plan-payment-type">
+              <option value="RECURRING" selected>RECURRING</option>
+            </select>
+          </div>
+          <div>
+            <label for="plan-trial">trialPeriodDays</label>
+            <input id="plan-trial" type="number" min="0" value="0" />
+          </div>
+          <div>
+            <label for="plan-recurrence">recurrenceCount</label>
+            <input id="plan-recurrence" type="number" min="1" placeholder="Boş = süresiz" value="12" />
+            <p class="hint">Boş bırakırsanız gönderilmez (iptale kadar sürer).</p>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-plan" disabled>Plan oluştur</button>
+        <pre class="out" id="out-plan"></pre>
+
+        <h3 class="sub">Planları listele</h3>
+        <p class="hint"><code>GET …/products/{productReferenceCode}/pricing-plans?page=&count=</code></p>
+        <div class="grid grid-2">
+          <div>
+            <label for="plan-list-page">page</label>
+            <input id="plan-list-page" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label for="plan-list-count">count</label>
+            <input id="plan-list-count" type="number" min="1" value="20" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-plan-list" style="margin-top:0.5rem;" disabled>Planları listele</button>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table class="stats">
+            <thead>
+              <tr>
+                <th>Ad</th>
+                <th>referenceCode</th>
+                <th>Fiyat</th>
+                <th>Periyot</th>
+                <th>Durum</th>
+              </tr>
+            </thead>
+            <tbody id="plan-list-tbody">
+              <tr><td colspan="5" style="color:var(--muted);">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="out" id="out-plan-list" style="max-height:160px;"></pre>
+
+        <h3 class="sub">Plan detayı</h3>
+        <p class="hint"><code>GET /v2/subscription/pricing-plans/{pricingPlanReferenceCode}</code></p>
+        <div class="grid grid-2">
+          <div>
+            <label for="plan-manage-ref">pricingPlanReferenceCode</label>
+            <input id="plan-manage-ref" type="text" placeholder="7515f763-5da3-4a35-8f7f-d425ae44ac04" />
+            <p class="hint">Plan oluşturunca otomatik dolar; elle de girebilirsiniz.</p>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-plan-detail">Plan detayını getir</button>
+        <pre class="out" id="out-plan-detail"></pre>
+
+        <h3 class="sub">Plan güncelleme</h3>
+        <p class="hint">Sadece <code>name</code> ve <code>trialPeriodDays</code>. <code>POST /v2/subscription/pricing-plans/{pricingPlanReferenceCode}</code></p>
+        <div class="grid grid-2">
+          <div>
+            <label for="plan-update-name">name</label>
+            <input id="plan-update-name" type="text" placeholder="Güncel Plan" />
+          </div>
+          <div>
+            <label for="plan-update-trial">trialPeriodDays</label>
+            <input id="plan-update-trial" type="number" min="0" value="5" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-plan-update">Planı güncelle</button>
+        <pre class="out" id="out-plan-update"></pre>
+
+        <h3 class="sub">Plan silme</h3>
+        <p class="hint"><code>DELETE /v2/subscription/pricing-plans/{pricingPlanReferenceCode}</code> — aktif aboneliği olan plan silinmez.</p>
+        <button type="button" class="danger" id="btn-plan-delete">Planı sil</button>
+        <div class="readonly-box" id="box-plan-ref" style="margin-top:0.75rem;"><strong>Son plan referansı</strong> henüz yok</div>
+        <pre class="out" id="out-plan-delete"></pre>
+      </article>
+
+      <article class="step" data-step="3">
+        <h2>Satış: abonelik başlatma</h2>
+        <p class="hint" style="margin:-0.25rem 0 1rem;">Döküman: <code>POST /v2/subscription/initialize</code> (NON3D), <code>POST /v2/subscription/checkoutform/initialize</code>, <code>GET /v2/subscription/checkoutform/{token}</code>, <code>POST /v2/subscription/initialize/with-customer</code>. <strong>PENDING</strong> ile oluşturulan abonelik ödeme başlamaz. NON3D ve ödeme formunda sandbox test kartı kullanın.</p>
+
+        <h3 class="sub">Ortak: müşteri ve başlangıç durumu</h3>
+        <p class="hint">NON3D ve iyzico ödeme formu bu bilgileri paylaşır. Plan kodu için yukarıdaki <strong>plan oluştur</strong> veya <code>plan-manage-ref</code>.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="sub-status">subscriptionInitialStatus</label>
+            <select id="sub-status">
+              <option value="ACTIVE" selected>ACTIVE</option>
+              <option value="PENDING">PENDING</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div>
+            <label for="c-name">Müşteri ad</label>
+            <input id="c-name" type="text" value="Ayşe" />
+          </div>
+          <div>
+            <label for="c-surname">Soyad</label>
+            <input id="c-surname" type="text" value="Yılmaz" />
+          </div>
+          <div>
+            <label for="c-email">E-posta</label>
+            <input id="c-email" type="email" value="musteri@ornek.com" />
+          </div>
+          <div>
+            <label for="c-gsm">GSM (+90…)</label>
+            <input id="c-gsm" type="text" value="+905551112233" />
+          </div>
+          <div>
+            <label for="c-tckn">T.C. kimlik (sandbox)</label>
+            <input id="c-tckn" type="text" value="74300864791" />
+          </div>
+          <div>
+            <label for="c-city">Şehir</label>
+            <input id="c-city" type="text" value="İstanbul" />
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <label for="c-address">Fatura adresi</label>
+          <textarea id="c-address">Örnek Mah. Test Sok. No:1</textarea>
+        </div>
+
+        <h3 class="sub">Abonelik başlatma (NON3D) <span class="badge">/v2/subscription/initialize</span></h3>
+        <p class="hint">Kendi ödemenizdeki kart alanları; iyzico ödeme formu kullanılmaz.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="pc-name">Kart üzerindeki isim</label>
+            <input id="pc-name" type="text" placeholder="JOHN DOE" value="Test User" />
+          </div>
+          <div>
+            <label for="pc-number">Kart numarası (sandbox)</label>
+            <input id="pc-number" type="text" inputmode="numeric" autocomplete="off" value="5528790000000008" />
+          </div>
+          <div>
+            <label for="pc-mm">Son kullanma (ay)</label>
+            <input id="pc-mm" type="text" inputmode="numeric" maxlength="2" value="12" />
+          </div>
+          <div>
+            <label for="pc-yy">Son kullanma (yıl)</label>
+            <input id="pc-yy" type="text" inputmode="numeric" maxlength="4" value="2030" />
+          </div>
+          <div>
+            <label for="pc-cvc">CVC</label>
+            <input id="pc-cvc" type="text" inputmode="numeric" maxlength="4" value="123" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-non3d-init" disabled>NON3D ile aboneliği başlat</button>
+        <pre class="out" id="out-non3d"></pre>
+
+        <h3 class="sub">iyzico ödeme formu <span class="badge">checkoutform/initialize</span></h3>
+        <p class="hint"><strong>callbackUrl</strong> iyzico’nun çağırabildiği, dışarıdan erişilen HTTPS olmalı (yerel test için <em>ngrok</em>). Dönen <strong>token</strong> aşağıdaki “form sonucu” alanına da yazılır. CPP linki sandbox’ta <code>sandbox-cpp.iyzipay.com</code>, canlıda <code>cpp.iyzipay.com</code>.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="cb-url">callbackUrl</label>
+            <input id="cb-url" type="url" placeholder="https://siteniz.com/abonelik/callback" />
+          </div>
+          <div>
+            <label for="checkout-locale">locale (gövde)</label>
+            <select id="checkout-locale">
+              <option value="tr" selected>tr</option>
+              <option value="en">en</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-checkout" disabled>Ödeme sayfasını oluştur</button>
+        <div id="checkout-actions" style="display:none;margin-top:0.75rem;">
+          <a class="pay-link" id="pay-link" href="#" target="_blank" rel="noopener">Ödeme sayfasına git →</a>
+        </div>
+        <pre class="out" id="out-checkout"></pre>
+
+        <h3 class="sub">Ödeme formu sonucu <span class="badge">GET checkoutform/{token}</span></h3>
+        <p class="hint">Checkout tamamlandıktan sonra token ile abonelik sonucunu sorgulayın. Initialize yanıtındaki token otomatik dolar.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="cf-token">token</label>
+            <input id="cf-token" type="text" placeholder="checkoutform/initialize yanıtından" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cf-conv">conversationId (isteğe bağlı)</label>
+            <input id="cf-conv" type="text" placeholder="Boş bırakılabilir" autocomplete="off" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-checkout-result">Form sonucunu getir</button>
+        <pre class="out" id="out-checkout-result"></pre>
+
+        <h3 class="sub">Mevcut müşteri <span class="badge">initialize/with-customer</span></h3>
+        <p class="hint">Döküman: Yalnızca <strong>halihazırda aktif aboneliği olan</strong> müşteri için <code>customerReferenceCode</code> ile yeni abonelik başlatılır.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="existing-cust-ref">customerReferenceCode</label>
+            <input id="existing-cust-ref" type="text" placeholder="Önceki abonelik yanıtından" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-sub-with-customer" disabled>Mevcut müşteri ile başlat</button>
+        <pre class="out" id="out-sub-with-customer"></pre>
+      </article>
+
+      <article class="step" data-step="4">
+        <h2>Abonelik işlemleri</h2>
+        <p class="hint" style="margin:-0.25rem 0 1rem;">Döküman: <strong>aktifleştirme</strong> ve <strong>iptal</strong> path’te <code>subscriptionReferenceCode</code>; <strong>retry</strong> için webhook’taki <code>orderReferenceCode</code> (gövde <code>referenceCode</code>); <strong>yükseltmede</strong> yeni plan aynı ürün ve aynı <code>paymentInterval</code> / <code>paymentIntervalCount</code> olmalı; <strong>kart güncelleme</strong> yalnızca iyzico ödeme formu (1 TL provizyon/iade).</p>
+
+        <h3 class="sub">Ortak: abonelik referansı</h3>
+        <div class="grid grid-2">
+          <div>
+            <label for="sub-ref-manage">subscriptionReferenceCode</label>
+            <input id="sub-ref-manage" type="text" placeholder="NON3D veya checkout form sonucu data.referenceCode" autocomplete="off" />
+            <p class="hint">Adım 3’te başarılı yanıtta otomatik dolar. İsterseniz elle yapıştırın.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Abonelik detayı <span class="badge">GET …/subscriptions/{ref}</span></h3>
+        <button type="button" class="primary" id="btn-sub-detail">Detayı getir</button>
+        <pre class="out" id="out-sub-detail"></pre>
+
+        <h3 class="sub">Aktifleştirme / iptal</h3>
+        <p class="hint"><strong>Aktifleştir:</strong> PENDING ile oluşturulan abonelik. <strong>İptal:</strong> aktif abonelik.</p>
+        <div class="toolbar" style="flex-wrap:wrap;gap:0.75rem;">
+          <button type="button" class="primary" id="btn-sub-activate">Aboneliği aktifleştir</button>
+          <button type="button" class="danger" id="btn-sub-cancel">Aboneliği iptal et</button>
+        </div>
+        <pre class="out" id="out-sub-activate-cancel"></pre>
+
+        <h3 class="sub">Ödeme tekrarlama (retry) <span class="badge">POST …/operation/retry</span></h3>
+        <p class="hint">Başarısız periyot ödemesinde webhook’taki <strong>orderReferenceCode</strong> değerini gönderin.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="retry-order-ref">referenceCode (orderReferenceCode)</label>
+            <input id="retry-order-ref" type="text" placeholder="Webhook’tan" autocomplete="off" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-sub-retry">Ödemeyi yeniden dene</button>
+        <pre class="out" id="out-sub-retry"></pre>
+
+        <h3 class="sub">Plan yükseltme <span class="badge">POST …/upgrade</span></h3>
+        <div class="grid grid-2">
+          <div>
+            <label for="up-new-plan-ref">newPricingPlanReferenceCode</label>
+            <input id="up-new-plan-ref" type="text" placeholder="Aynı ürün + aynı periyot aralığı" />
+          </div>
+          <div>
+            <label for="up-period">upgradePeriod</label>
+            <select id="up-period">
+              <option value="NOW" selected>NOW</option>
+              <option value="NEXT_PERIOD">NEXT_PERIOD</option>
+            </select>
+          </div>
+          <div class="row">
+            <label class="row" style="margin:0;">
+              <input type="checkbox" id="up-use-trial" />
+              useTrial
+            </label>
+          </div>
+          <div class="row">
+            <label class="row" style="margin:0;">
+              <input type="checkbox" id="up-reset-recurrence" />
+              resetRecurrenceCount
+            </label>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-sub-upgrade">Yükselt</button>
+        <pre class="out" id="out-sub-upgrade"></pre>
+
+        <h3 class="sub">Kart güncelleme (checkout form) <span class="badge">card-update/checkoutform/initialize</span></h3>
+        <p class="hint">Validasyon için 1 TL alınır ve iade edilir. Dönen <strong>token</strong> ile sandbox’ta ödeme sayfası açılır.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="card-upd-cb">callbackUrl</label>
+            <input id="card-upd-cb" type="url" placeholder="https://siteniz.com/kart/callback" />
+          </div>
+          <div>
+            <label for="card-upd-cust">customerReferenceCode</label>
+            <input id="card-upd-cust" type="text" placeholder="Müşteri ref (Adım 3 ile doldurulabilir)" />
+          </div>
+          <div>
+            <label for="card-upd-sub">subscriptionReferenceCode <span class="hint" style="display:inline;">(isteğe bağlı)</span></label>
+            <input id="card-upd-sub" type="text" placeholder="Boş bırakılabilir" autocomplete="off" />
+          </div>
+          <div>
+            <label for="card-upd-locale">locale</label>
+            <select id="card-upd-locale">
+              <option value="tr" selected>tr</option>
+              <option value="en">en</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-card-update-init">Kart güncelleme formunu oluştur</button>
+        <div id="card-upd-actions" style="display:none;margin-top:0.75rem;">
+          <a class="pay-link" id="card-upd-link" href="#" target="_blank" rel="noopener">Kart güncelleme sayfası →</a>
+        </div>
+        <pre class="out" id="out-card-update"></pre>
+      </article>
+
+      <article class="step" data-step="5">
+        <h2>Abone (müşteri) işlemleri</h2>
+        <p class="hint" style="margin:-0.25rem 0 1rem;">Döküman: <code>GET /v2/subscription/customers</code> (sayfalama), <code>GET /v2/subscription/customers/{customerReferenceCode}</code>, <code>POST …/customers/{customerReferenceCode}</code> güncelleme — gövde <strong>en az bir</strong> alan içermeli; yalnızca doldurduğunuz alanlar gönderilir.</p>
+
+        <h3 class="sub">customerReferenceCode</h3>
+        <div class="grid grid-2">
+          <div>
+            <label for="cust-manage-ref">customerReferenceCode</label>
+            <input id="cust-manage-ref" type="text" placeholder="Adım 3 yanıtından veya liste / detay" autocomplete="off" />
+            <p class="hint">Boşsa «Mevcut müşteri» alanındaki değer kullanılır (varsa).</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Abone listeleme <span class="badge">GET …/customers</span></h3>
+        <div class="grid grid-2">
+          <div>
+            <label for="cust-list-page">page</label>
+            <input id="cust-list-page" type="number" min="1" value="1" />
+          </div>
+          <div>
+            <label for="cust-list-count">count</label>
+            <input id="cust-list-count" type="number" min="1" value="20" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-cust-list">Listeyi getir</button>
+        <pre class="out" id="out-cust-list" style="max-height:220px;"></pre>
+
+        <h3 class="sub">Abone detayı <span class="badge">GET …/customers/{ref}</span></h3>
+        <button type="button" class="primary" id="btn-cust-detail">Detayı getir</button>
+        <pre class="out" id="out-cust-detail" style="max-height:220px;"></pre>
+
+        <h3 class="sub">Abone güncelleme <span class="badge">POST …/customers/{ref}</span></h3>
+        <p class="hint">Fatura / kargo adresi: en az bir alt alan doldurulursa ilgili nesne gönderilir. Yalnızca değişecek alanları doldurun; hepsi tek istekte birleştirilir.</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="cu-name">name</label>
+            <input id="cu-name" type="text" placeholder="Boş bırakılabilir" />
+          </div>
+          <div>
+            <label for="cu-surname">surname</label>
+            <input id="cu-surname" type="text" placeholder="Boş bırakılabilir" />
+          </div>
+          <div>
+            <label for="cu-email">email</label>
+            <input id="cu-email" type="email" placeholder="Boş bırakılabilir" />
+          </div>
+          <div>
+            <label for="cu-gsm">gsmNumber (+90…)</label>
+            <input id="cu-gsm" type="text" placeholder="+905551112233" />
+          </div>
+          <div>
+            <label for="cu-tckn">identityNumber</label>
+            <input id="cu-tckn" type="text" placeholder="Boş bırakılabilir" />
+          </div>
+        </div>
+        <p class="hint" style="margin-top:1rem;"><strong>billingAddress</strong></p>
+        <div class="grid grid-2">
+          <div>
+            <label for="cu-bill-addr">address</label>
+            <input id="cu-bill-addr" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-bill-zip">zipCode</label>
+            <input id="cu-bill-zip" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-bill-contact">contactName</label>
+            <input id="cu-bill-contact" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-bill-city">city</label>
+            <input id="cu-bill-city" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-bill-district">district</label>
+            <input id="cu-bill-district" type="text" placeholder="isteğe bağlı" />
+          </div>
+          <div>
+            <label for="cu-bill-country">country</label>
+            <input id="cu-bill-country" type="text" placeholder="Türkiye" />
+          </div>
+        </div>
+        <p class="hint" style="margin-top:1rem;"><strong>shippingAddress</strong> (isteğe bağlı)</p>
+        <div class="grid grid-2">
+          <div>
+            <label for="cu-ship-addr">address</label>
+            <input id="cu-ship-addr" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-ship-zip">zipCode</label>
+            <input id="cu-ship-zip" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-ship-contact">contactName</label>
+            <input id="cu-ship-contact" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-ship-city">city</label>
+            <input id="cu-ship-city" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-ship-district">district</label>
+            <input id="cu-ship-district" type="text" placeholder="—" />
+          </div>
+          <div>
+            <label for="cu-ship-country">country</label>
+            <input id="cu-ship-country" type="text" placeholder="—" />
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-cust-update">Güncellemeyi gönder</button>
+        <pre class="out" id="out-cust-update"></pre>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const locale = "tr";
+    let productReferenceCode = "";
+    let pricingPlanReferenceCode = "";
+
+    function extractDataItems(json) {
+      if (!json || json.status !== "success") return [];
+      const d = json.data;
+      if (!d) return [];
+      if (Array.isArray(d)) return d;
+      if (Array.isArray(d.items)) return d.items;
+      return [];
+    }
+
+    /**
+     * Döküman: bazı GET istekleri (ör. ürün listeleme) gövdede JSON ister: { page, count }.
+     * jsonBody verilmezse klasik GET (ör. abonelik arama ?locale=&page=).
+     */
+    /**
+     * @param {object} [options]
+     * @param {boolean} [options.contentTypeJson] Boş GET gövdesinde bile iyzico’nun istediği Content-Type (ör. checkoutform/{token}).
+     */
+    async function apiGet(pathWithLeadingSlash, queryString, jsonBody, options) {
+      const url = "/api/iyzico" + pathWithLeadingSlash + (queryString ? "?" + queryString : "");
+      const headers = { Accept: "application/json" };
+      const opts = { method: "GET", headers };
+      if (jsonBody != null && typeof jsonBody === "object") {
+        headers["Content-Type"] = "application/json; charset=UTF-8";
+        opts.body = JSON.stringify(jsonBody);
+      } else if (options && options.contentTypeJson) {
+        headers["Content-Type"] = "application/json; charset=UTF-8";
+      }
+      const res = await fetch(url, opts);
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        json = { _raw: text };
+      }
+      return { ok: res.ok, status: res.status, json };
+    }
+
+    async function fetchAllSubscriptionProducts(perPage) {
+      const all = [];
+      let page = 1;
+      let pageCount = 1;
+      const maxPages = 500;
+      do {
+        const { ok, json } = await apiGet("/v2/subscription/products", "", {
+          page,
+          count: perPage,
+        });
+        if (!ok || json.status !== "success") {
+          const err = json.errorMessage || json._raw || "Ürün listesi alınamadı";
+          throw new Error(typeof err === "string" ? err : JSON.stringify(err));
+        }
+        const d = json.data || {};
+        const items = Array.isArray(d.items) ? d.items : [];
+        all.push(...items);
+        pageCount = Math.max(1, Number(d.pageCount) || 1);
+        page += 1;
+        if (page > maxPages) break;
+      } while (page <= pageCount);
+      return all;
+    }
+
+    async function fetchAllSearchSubscriptions(onlyActive, pageSize) {
+      const all = [];
+      let page = 1;
+      let pageCount = 1;
+      const maxPages = 500;
+      do {
+        const params = new URLSearchParams({
+          locale,
+          page: String(page),
+          count: String(pageSize),
+        });
+        if (onlyActive) params.set("subscriptionStatus", "ACTIVE");
+        const { ok, json } = await apiGet("/v2/subscription/subscriptions", params.toString());
+        if (!ok || json.status !== "success") {
+          const err = json.errorMessage || json._raw || "subscription search başarısız";
+          throw new Error(typeof err === "string" ? err : JSON.stringify(err));
+        }
+        const d = json.data || {};
+        const items = Array.isArray(d.items) ? d.items : [];
+        all.push(...items);
+        pageCount = Math.max(1, Number(d.pageCount) || 1);
+        page += 1;
+        if (page > maxPages) break;
+      } while (page <= pageCount);
+      return all;
+    }
+
+    document.getElementById("btn-load-stats").addEventListener("click", async () => {
+      const tbody = document.getElementById("stats-table-body");
+      const meta = document.getElementById("stats-meta");
+      const out = document.getElementById("out-stats");
+      const onlyActive = document.getElementById("stats-active-only").checked;
+      const pageSize = Number(document.getElementById("stats-page-size").value) || 50;
+      meta.textContent = "Yükleniyor…";
+      tbody.innerHTML = "";
+      out.textContent = "";
+      out.classList.remove("ok", "err");
+
+      try {
+        const products = await fetchAllSubscriptionProducts(50);
+        const productMap = new Map();
+        for (const p of products) {
+          const ref = p.referenceCode || p.productReferenceCode || "";
+          const name = p.name || "(İsimsiz)";
+          if (ref) productMap.set(ref, { name, ref });
+        }
+
+        const subs = await fetchAllSearchSubscriptions(onlyActive, pageSize);
+        const counts = new Map();
+        for (const s of subs) {
+          const pref = s.productReferenceCode || "";
+          if (!pref) continue;
+          counts.set(pref, (counts.get(pref) || 0) + 1);
+        }
+
+        const orphanSubs = subs.filter((s) => {
+          const pref = s.productReferenceCode || "";
+          return pref && !productMap.has(pref);
+        }).length;
+
+        let rows = "";
+        const sorted = [...productMap.entries()].sort((a, b) =>
+          (a[1].name || "").localeCompare(b[1].name || "", "tr")
+        );
+        for (const [ref, info] of sorted) {
+          const n = counts.get(ref) || 0;
+          rows += `<tr><td>${escapeHtml(info.name)}</td><td><code style="font-size:0.8em;color:var(--muted)">${escapeHtml(ref)}</code></td><td class="num">${n}</td></tr>`;
+        }
+        if (sorted.length === 0) {
+          rows = `<tr><td colspan="3" style="color:var(--muted);">Kayıtlı abonelik ürünü yok</td></tr>`;
+        }
+        tbody.innerHTML = rows;
+
+        const mode = onlyActive ? "ACTIVE" : "tüm durumlar";
+        meta.textContent =
+          `Ürün: ${productMap.size} · Çekilen abonelik kaydı: ${subs.length} (${mode})` +
+          (orphanSubs ? ` · Ürün listesinde olmayan ref’e sahip: ${orphanSubs}` : "");
+        showOut(out, { ok: true, totalSubscriptionsLoaded: subs.length }, true);
+      } catch (e) {
+        meta.textContent = "Hata: " + e.message;
+        tbody.innerHTML = `<tr><td colspan="3" style="color:var(--danger);">${escapeHtml(e.message)}</td></tr>`;
+        showOut(out, { error: String(e.message) }, false);
+      }
+    });
+
+    function escapeHtml(s) {
+      const d = document.createElement("div");
+      d.textContent = s;
+      return d.innerHTML;
+    }
+
+    function showOut(el, data, ok) {
+      el.textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
+      el.classList.toggle("ok", !!ok);
+      el.classList.toggle("err", ok === false);
+    }
+
+    async function apiPost(pathWithLeadingSlash, queryString, body) {
+      const url = "/api/iyzico" + pathWithLeadingSlash + (queryString ? "?" + queryString : "");
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=UTF-8" },
+        body: JSON.stringify(body),
+      });
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        json = { _raw: text };
+      }
+      return { ok: res.ok, status: res.status, json };
+    }
+
+    async function apiDelete(pathWithLeadingSlash, queryString) {
+      const url = "/api/iyzico" + pathWithLeadingSlash + (queryString ? "?" + queryString : "");
+      const res = await fetch(url, { method: "DELETE", headers: { Accept: "application/json" } });
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch {
+        json = { _raw: text };
+      }
+      return { ok: res.ok, status: res.status, json };
+    }
+
+    function getManageProductRef() {
+      const manual = document.getElementById("p-manage-ref").value.trim();
+      if (manual) return manual;
+      return productReferenceCode || "";
+    }
+
+    /** Plan oluşturma / listeleme için ürün kodu */
+    function getPlanProductRef() {
+      return productReferenceCode || getManageProductRef();
+    }
+
+    function getPlanManageRef() {
+      const m = document.getElementById("plan-manage-ref").value.trim();
+      if (m) return m;
+      return pricingPlanReferenceCode || "";
+    }
+
+    function getSubRefManage() {
+      const el = document.getElementById("sub-ref-manage");
+      return el ? el.value.trim() : "";
+    }
+
+    /** Abonelik başlatma / yükseltme yanıtındaki data.referenceCode alanını Adım 4’e yazar.  */
+    function fillSubscriptionRefFromResponse(data) {
+      if (!data || typeof data !== "object") return;
+      const ref = data.referenceCode;
+      if (!ref) return;
+      const el = document.getElementById("sub-ref-manage");
+      if (el) el.value = ref;
+    }
+
+    function getCustManageRef() {
+      const el = document.getElementById("cust-manage-ref");
+      let r = el && el.value.trim();
+      if (!r) {
+        const fb = document.getElementById("existing-cust-ref");
+        if (fb) r = fb.value.trim();
+      }
+      return r || "";
+    }
+
+    /** PATCH benzeri: yalnızca dolu alanlar; en az bir üst düzey property (veya adres nesnesi) gerekir. */
+    function buildCustomerUpdateBody() {
+      const body = {};
+      const put = (key, val) => {
+        if (val !== undefined && val !== null && String(val).trim() !== "") body[key] = String(val).trim();
+      };
+      put("name", document.getElementById("cu-name").value);
+      put("surname", document.getElementById("cu-surname").value);
+      put("email", document.getElementById("cu-email").value);
+      put("gsmNumber", document.getElementById("cu-gsm").value);
+      put("identityNumber", document.getElementById("cu-tckn").value);
+
+      const bill = {};
+      const bput = (id, key) => {
+        const v = document.getElementById(id).value;
+        if (v !== undefined && v != null && String(v).trim() !== "") bill[key] = String(v).trim();
+      };
+      bput("cu-bill-addr", "address");
+      bput("cu-bill-zip", "zipCode");
+      bput("cu-bill-contact", "contactName");
+      bput("cu-bill-city", "city");
+      bput("cu-bill-district", "district");
+      bput("cu-bill-country", "country");
+      if (Object.keys(bill).length) body.billingAddress = bill;
+
+      const ship = {};
+      const sput = (id, key) => {
+        const v = document.getElementById(id).value;
+        if (v !== undefined && v != null && String(v).trim() !== "") ship[key] = String(v).trim();
+      };
+      sput("cu-ship-addr", "address");
+      sput("cu-ship-zip", "zipCode");
+      sput("cu-ship-contact", "contactName");
+      sput("cu-ship-city", "city");
+      sput("cu-ship-district", "district");
+      sput("cu-ship-country", "country");
+      if (Object.keys(ship).length) body.shippingAddress = ship;
+
+      return body;
+    }
+
+    function buildSharedCustomer() {
+      const name = document.getElementById("c-name").value.trim();
+      const surname = document.getElementById("c-surname").value.trim();
+      return {
+        name,
+        surname,
+        email: document.getElementById("c-email").value.trim(),
+        gsmNumber: document.getElementById("c-gsm").value.trim(),
+        identityNumber: document.getElementById("c-tckn").value.trim(),
+        billingAddress: {
+          address: document.getElementById("c-address").value.trim(),
+          zipCode: "34000",
+          contactName: (name + " " + surname).trim(),
+          city: document.getElementById("c-city").value.trim(),
+          country: "Türkiye",
+        },
+      };
+    }
+
+    function refreshPlanStepButtons() {
+      const hasProduct = !!getPlanProductRef();
+      const elPlan = document.getElementById("btn-plan");
+      const elList = document.getElementById("btn-plan-list");
+      if (elPlan) elPlan.disabled = !hasProduct;
+      if (elList) elList.disabled = !hasProduct;
+      const hasPlanRef = !!getPlanManageRef();
+      const chk = document.getElementById("btn-checkout");
+      if (chk) chk.disabled = !hasPlanRef;
+      const n3 = document.getElementById("btn-non3d-init");
+      if (n3) n3.disabled = !hasPlanRef;
+      const wc = document.getElementById("btn-sub-with-customer");
+      if (wc) wc.disabled = !hasPlanRef;
+    }
+
+    function findRef(obj, keys) {
+      if (!obj || typeof obj !== "object") return "";
+      for (const k of keys) {
+        const v = obj[k];
+        if (v !== undefined && v !== null && v !== "") return String(v);
+      }
+      const d = obj.data;
+      if (d && typeof d === "object") {
+        for (const k of keys) {
+          const v = d[k];
+          if (v !== undefined && v !== null && v !== "") return String(v);
+        }
+      }
+      return "";
+    }
+
+    document.getElementById("btn-product").addEventListener("click", async () => {
+      const hint = document.getElementById("hint-product");
+      const hintMail = document.getElementById("hint-product-mail");
+      const out = document.getElementById("out-product");
+      const box = document.getElementById("box-product-ref");
+      hint.textContent = "İstek gönderiliyor…";
+      if (hintMail) hintMail.style.display = "none";
+      const name = document.getElementById("p-name").value.trim();
+      const description = document.getElementById("p-desc").value.trim();
+      const conversationId = String(Date.now());
+      const requestBody = {
+        locale,
+        conversationId,
+        name,
+        description,
+      };
+      const bodyUtf8 = JSON.stringify(requestBody);
+      const clientUrl = window.location.origin + "/api/iyzico/v2/subscription/products";
+      const { ok, status, json } = await apiPost("/v2/subscription/products", "", requestBody);
+      const bodyOk = json.status === "success";
+      const supportReport = {
+        aciklama:
+          "Tarayıcıdan gateway’e giden istek. Sunucu aynı UTF-8 gövdeyi iyzico base-url + path adresine iletir; Authorization sunucuda üretilir (tarayıcıda secret yok).",
+        istemci_istegi: {
+          method: "POST",
+          url: clientUrl,
+          headers: {
+            "Content-Type": "application/json; charset=UTF-8",
+            Accept: "application/json",
+          },
+          body: requestBody,
+        },
+        http_status: status,
+        iyzico_yanit_govdesi: json,
+      };
+      if (!bodyOk || !ok) {
+        try {
+          const pr = await fetch("/api/iyzico-auth-preview", {
+            method: "POST",
+            headers: { "Content-Type": "application/json; charset=UTF-8", Accept: "application/json" },
+            body: JSON.stringify({ uriPath: "/v2/subscription/products", bodyUtf8 }),
+          });
+          const preview = await pr.json();
+          if (preview.enabled && preview.authorization) {
+            supportReport.sunucunun_iyzicoya_ilettigi_ornek = {
+              not:
+                "Yeni randomKey ile üretilmiş örnek Authorization; gövde imzası aynı kalırken başlık her istekte değişir. iyzico ile paylaşırken apiKey + örnek yeterlidir.",
+              method: "POST",
+              url: preview.iyzicoUrl,
+              headers: {
+                "Content-Type": "application/json; charset=UTF-8",
+                Authorization: preview.authorization,
+              },
+              body_raw_utf8: preview.bodyUtf8UsedForSigning || bodyUtf8,
+            };
+            supportReport.destek_icin_api_key = preview.apiKey;
+          } else {
+            supportReport.authorization_onizleme = preview;
+          }
+        } catch (e) {
+          supportReport.authorization_onizleme = {
+            error: "Önizleme istenemedi: " + (e && e.message ? e.message : String(e)),
+          };
+        }
+      }
+      const failed = !ok || json.status === "failure";
+      if (failed) {
+        showOut(out, supportReport, false);
+        if (hintMail) hintMail.style.display = "block";
+      } else {
+        showOut(out, json, true);
+        if (hintMail) hintMail.style.display = "none";
+      }
+      if (failed) {
+        if (String(json.errorCode) === "100001") {
+          hint.textContent =
+            "100001: Abonelik API hesabınızda kapalı olabilir. Mail: entegrasyon@iyzico.com — HTTP " + status + ". Aşağıdaki JSON’u iletebilirsiniz.";
+        } else {
+          hint.textContent = (json.errorMessage || "İstek başarısız") + " (HTTP " + status + ")";
+        }
+        return;
+      }
+
+      const created = json.data && typeof json.data === "object" ? json.data : null;
+      productReferenceCode =
+        (created && created.referenceCode) ||
+        findRef(json, ["referenceCode", "productReferenceCode"]);
+      hint.textContent = json.status === "success" ? "Ürün oluşturuldu." : "Yanıt alındı, referansı kontrol edin.";
+      box.innerHTML = productReferenceCode
+        ? "<strong>Ürün referansı</strong> " + productReferenceCode
+        : "<strong>Ürün referansı</strong> yanıtta bulunamadı — JSON’a bakın";
+      if (productReferenceCode) {
+        document.getElementById("p-manage-ref").value = productReferenceCode;
+      }
+      refreshPlanStepButtons();
+    });
+
+    document.getElementById("btn-product-update").addEventListener("click", async () => {
+      const out = document.getElementById("out-product-update");
+      const ref = getManageProductRef();
+      if (!ref) {
+        showOut(out, { error: "Ürün referans kodu girin veya önce ürün oluşturun." }, false);
+        return;
+      }
+      const name = document.getElementById("p-update-name").value.trim();
+      const description = document.getElementById("p-update-desc").value.trim();
+      if (!name || !description) {
+        showOut(out, { error: "Güncelleme için yeni ad ve açıklama zorunludur." }, false);
+        return;
+      }
+      const path = "/v2/subscription/products/" + encodeURIComponent(ref);
+      const { ok, status, json } = await apiPost(path, "", {
+        locale,
+        conversationId: String(Date.now()),
+        name,
+        description,
+      });
+      const bodyOk = ok && json.status === "success";
+      showOut(out, bodyOk ? json : { httpStatus: status, ...json }, bodyOk);
+    });
+
+    document.getElementById("btn-product-delete").addEventListener("click", async () => {
+      const out = document.getElementById("out-product-delete");
+      const ref = getManageProductRef();
+      if (!ref) {
+        showOut(out, { error: "Ürün referans kodu girin veya önce ürün oluşturun." }, false);
+        return;
+      }
+      if (!window.confirm("Bu abonelik ürününü silmek istediğinize emin misiniz? Bağlı ödeme planı varsa iyzico reddeder.")) {
+        return;
+      }
+      const path = "/v2/subscription/products/" + encodeURIComponent(ref);
+      const { ok, status, json } = await apiDelete(path, "");
+      const bodyOk = ok && json.status === "success";
+      showOut(out, bodyOk ? json : { httpStatus: status, ...json }, bodyOk);
+      if (bodyOk && ref === productReferenceCode) {
+        productReferenceCode = "";
+        document.getElementById("p-manage-ref").value = "";
+        refreshPlanStepButtons();
+        document.getElementById("box-product-ref").innerHTML = "<strong>Ürün referansı</strong> silindi — yeniden oluşturun";
+      }
+    });
+
+    const pManageRefInput = document.getElementById("p-manage-ref");
+    if (pManageRefInput) {
+      pManageRefInput.addEventListener("input", refreshPlanStepButtons);
+      pManageRefInput.addEventListener("change", refreshPlanStepButtons);
+    }
+    const planManageRefInput = document.getElementById("plan-manage-ref");
+    if (planManageRefInput) {
+      planManageRefInput.addEventListener("input", refreshPlanStepButtons);
+      planManageRefInput.addEventListener("change", refreshPlanStepButtons);
+    }
+
+    document.getElementById("btn-plan").addEventListener("click", async () => {
+      const out = document.getElementById("out-plan");
+      const prodRef = getPlanProductRef();
+      if (!prodRef) {
+        showOut(out, { error: "Ürün referansı yok — önce ürün oluşturun veya ürün kodunu girin." }, false);
+        return;
+      }
+      const recurrenceRaw = document.getElementById("plan-recurrence").value.trim();
+      const body = {
+        locale,
+        conversationId: "conv-" + Date.now(),
+        name: document.getElementById("plan-name").value.trim() || "Plan",
+        planPaymentType: document.getElementById("plan-payment-type").value || "RECURRING",
+        trialPeriodDays: Number(document.getElementById("plan-trial").value) || 0,
+        paymentIntervalCount: Number(document.getElementById("plan-interval-count").value) || 1,
+        paymentInterval: document.getElementById("plan-payment-interval").value,
+        currencyCode: document.getElementById("plan-currency").value,
+        price: Number(document.getElementById("plan-price").value),
+      };
+      if (recurrenceRaw !== "") body.recurrenceCount = Number(recurrenceRaw);
+      const path = "/v2/subscription/products/" + encodeURIComponent(prodRef) + "/pricing-plans";
+      const { ok, status, json } = await apiPost(path, "", body);
+      const bodyOk = ok && json.status === "success";
+      showOut(out, bodyOk ? json : { httpStatus: status, ...json }, bodyOk);
+      if (!bodyOk) return;
+      const pdata = json.data && typeof json.data === "object" ? json.data : null;
+      pricingPlanReferenceCode =
+        (pdata && pdata.referenceCode) || findRef(json, ["referenceCode", "pricingPlanReferenceCode"]);
+      if (pricingPlanReferenceCode) {
+        document.getElementById("plan-manage-ref").value = pricingPlanReferenceCode;
+      }
+      const boxRef = document.getElementById("box-plan-ref");
+      if (boxRef) {
+        boxRef.innerHTML = pricingPlanReferenceCode
+          ? "<strong>Son plan referansı</strong> " + pricingPlanReferenceCode
+          : "<strong>Son plan referansı</strong> JSON’da bulunamadı";
+      }
+      refreshPlanStepButtons();
+    });
+
+    document.getElementById("btn-plan-list").addEventListener("click", async () => {
+      const out = document.getElementById("out-plan-list");
+      const tbody = document.getElementById("plan-list-tbody");
+      const prodRef = getPlanProductRef();
+      if (!prodRef) {
+        showOut(out, { error: "Ürün referansı gerekli." }, false);
+        return;
+      }
+      const page = document.getElementById("plan-list-page").value || "1";
+      const count = document.getElementById("plan-list-count").value || "20";
+      const qs = new URLSearchParams({ page, count }).toString();
+      const path = "/v2/subscription/products/" + encodeURIComponent(prodRef) + "/pricing-plans";
+      const { ok, status, json } = await apiGet(path, qs);
+      const bodyOk = ok && json.status === "success";
+      showOut(out, bodyOk ? json : { httpStatus: status, ...json }, bodyOk);
+      if (!bodyOk) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--danger);">Hata</td></tr>`;
+        return;
+      }
+      const items = extractDataItems(json);
+      if (items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Plan yok</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = items
+        .map(
+          (it) =>
+            `<tr><td>${escapeHtml(it.name || "—")}</td><td><code style="font-size:0.75em">${escapeHtml(it.referenceCode || "")}</code></td><td class="num">${escapeHtml(String(it.price ?? "—"))} ${escapeHtml(it.currencyCode || "")}</td><td>${escapeHtml((it.paymentInterval || "") + (it.paymentIntervalCount ? " ×" + it.paymentIntervalCount : ""))}</td><td>${escapeHtml(it.status || "—")}</td></tr>`
+        )
+        .join("");
+    });
+
+    document.getElementById("btn-plan-detail").addEventListener("click", async () => {
+      const out = document.getElementById("out-plan-detail");
+      const ref = getPlanManageRef();
+      if (!ref) {
+        showOut(out, { error: "pricingPlanReferenceCode girin veya önce plan oluşturun." }, false);
+        return;
+      }
+      const path = "/v2/subscription/pricing-plans/" + encodeURIComponent(ref);
+      const { ok, status, json } = await apiGet(path, "");
+      const bodyOk = ok && json.status === "success";
+      showOut(out, bodyOk ? json : { httpStatus: status, ...json }, bodyOk);
+    });
+
+    document.getElementById("btn-plan-update").addEventListener("click", async () => {
+      const out = document.getElementById("out-plan-update");
+      const ref = getPlanManageRef();
+      if (!ref) {
+        showOut(out, { error: "pricingPlanReferenceCode gerekli." }, false);
+        return;
+      }
+      const name = document.getElementById("plan-update-name").value.trim();
+      const trialStr = document.getElementById("plan-update-trial").value.trim();
+      const trialPeriodDays = Number(trialStr);
+      if (!name || trialStr === "" || Number.isNaN(trialPeriodDays)) {
+        showOut(out, { error: "name ve trialPeriodDays (tam sayı, 0 olabilir) zorunlu." }, false);
+        return;
+      }
+      const path = "/v2/subscription/pricing-plans/" + encodeURIComponent(ref);
+      const { ok, status, json } = await apiPost(path, "", { name, trialPeriodDays });
+      const bodyOk = ok && json.status === "success";
+      showOut(out, bodyOk ? json : { httpStatus: status, ...json }, bodyOk);
+    });
+
+    document.getElementById("btn-plan-delete").addEventListener("click", async () => {
+      const out = document.getElementById("out-plan-delete");
+      const ref = getPlanManageRef();
+      if (!ref) {
+        showOut(out, { error: "pricingPlanReferenceCode gerekli." }, false);
+        return;
+      }
+      if (!window.confirm("Bu ödeme planını silmek istediğinize emin misiniz? Aktif abonelik varsa iyzico reddeder.")) {
+        return;
+      }
+      const path = "/v2/subscription/pricing-plans/" + encodeURIComponent(ref);
+      const { ok, status, json } = await apiDelete(path, "");
+      const bodyOk = ok && json.status === "success";
+      showOut(out, bodyOk ? json : { httpStatus: status, ...json }, bodyOk);
+      if (bodyOk && ref === pricingPlanReferenceCode) {
+        pricingPlanReferenceCode = "";
+        document.getElementById("plan-manage-ref").value = "";
+        const boxRef = document.getElementById("box-plan-ref");
+        if (boxRef) boxRef.innerHTML = "<strong>Son plan referansı</strong> silindi";
+        refreshPlanStepButtons();
+      }
+    });
+
+    document.getElementById("btn-checkout").addEventListener("click", async () => {
+      const out = document.getElementById("out-checkout");
+      const actions = document.getElementById("checkout-actions");
+      const link = document.getElementById("pay-link");
+      const tokenInput = document.getElementById("cf-token");
+      actions.style.display = "none";
+
+      const planRefForCheckout = getPlanManageRef();
+      if (!planRefForCheckout) {
+        showOut(out, { error: "Ödeme için pricingPlanReferenceCode girin veya önce plan oluşturun." }, false);
+        return;
+      }
+      const callbackUrl = document.getElementById("cb-url").value.trim();
+      if (!callbackUrl) {
+        showOut(out, { error: "callbackUrl zorunlu (HTTPS, dışarıdan erişilebilir bir adres girin)." }, false);
+        return;
+      }
+
+      const checkoutLoc = document.getElementById("checkout-locale").value;
+      const body = {
+        locale: checkoutLoc,
+        callbackUrl,
+        pricingPlanReferenceCode: planRefForCheckout,
+        subscriptionInitialStatus: document.getElementById("sub-status").value,
+        conversationId: "conv-" + Date.now(),
+        customer: buildSharedCustomer(),
+      };
+
+      const { ok, json } = await apiPost("/v2/subscription/checkoutform/initialize", "", body);
+      showOut(out, json, json.status === "success");
+      if (!ok || json.status === "failure") return;
+
+      link.textContent = "Ödeme sayfasına git →";
+      const d = json.data && typeof json.data === "object" ? json.data : null;
+      const payUrl =
+        json.paymentPageUrl ||
+        (d && d.paymentPageUrl) ||
+        json.payWithIyzicoPageUrl ||
+        (d && d.payWithIyzicoPageUrl) ||
+        "";
+      const token = json.token || (d && d.token) || "";
+      if (token && tokenInput) tokenInput.value = token;
+      const tokenUrl = token
+        ? "https://sandbox-cpp.iyzipay.com/?token=" + encodeURIComponent(token)
+        : "";
+
+      if (payUrl) {
+        link.href = payUrl;
+        actions.style.display = "block";
+      } else if (tokenUrl) {
+        link.href = tokenUrl;
+        link.textContent = "Ödeme sayfasına git (token) →";
+        actions.style.display = "block";
+      } else if (json.checkoutFormContent) {
+        showOut(out, { ...json, _info: "checkoutFormContent döndü; gömülü form için iyzico dökümantasyonuna bakın." }, true);
+      }
+    });
+
+    document.getElementById("btn-non3d-init").addEventListener("click", async () => {
+      const out = document.getElementById("out-non3d");
+      const planRef = getPlanManageRef();
+      if (!planRef) {
+        showOut(out, { error: "pricingPlanReferenceCode girin veya önce plan oluşturun." }, false);
+        return;
+      }
+      const body = {
+        pricingPlanReferenceCode: planRef,
+        subscriptionInitialStatus: document.getElementById("sub-status").value,
+        conversationId: "conv-" + Date.now(),
+        customer: buildSharedCustomer(),
+        paymentCard: {
+          cardHolderName: document.getElementById("pc-name").value.trim(),
+          cardNumber: document.getElementById("pc-number").value.replace(/\s+/g, ""),
+          expireMonth: document.getElementById("pc-mm").value.trim(),
+          expireYear: document.getElementById("pc-yy").value.trim(),
+          cvc: document.getElementById("pc-cvc").value.trim(),
+        },
+      };
+      const { ok, json } = await apiPost("/v2/subscription/initialize", "", body);
+      const okBody = json && json.status === "success";
+      showOut(out, json, okBody);
+      if (okBody && json.data) {
+        fillSubscriptionRefFromResponse(json.data);
+        if (json.data.customerReferenceCode) {
+          const ex = document.getElementById("existing-cust-ref");
+          if (ex) ex.value = json.data.customerReferenceCode;
+        }
+      }
+    });
+
+    document.getElementById("btn-checkout-result").addEventListener("click", async () => {
+      const out = document.getElementById("out-checkout-result");
+      const token = document.getElementById("cf-token").value.trim();
+      if (!token) {
+        showOut(out, { error: "token zorunlu." }, false);
+        return;
+      }
+      const conv = document.getElementById("cf-conv").value.trim();
+      const q = conv ? "conversationId=" + encodeURIComponent(conv) : "";
+      const path = "/v2/subscription/checkoutform/" + encodeURIComponent(token);
+      const { ok, json } = await apiGet(path, q, undefined, { contentTypeJson: true });
+      const bodyOk = ok && json.status === "success";
+      showOut(out, json, bodyOk);
+      if (bodyOk && json.data) fillSubscriptionRefFromResponse(json.data);
+    });
+
+    document.getElementById("btn-sub-with-customer").addEventListener("click", async () => {
+      const out = document.getElementById("out-sub-with-customer");
+      const planRef = getPlanManageRef();
+      const custRef = document.getElementById("existing-cust-ref").value.trim();
+      if (!planRef) {
+        showOut(out, { error: "pricingPlanReferenceCode girin veya önce plan oluşturun." }, false);
+        return;
+      }
+      if (!custRef) {
+        showOut(out, { error: "customerReferenceCode zorunlu." }, false);
+        return;
+      }
+      const body = {
+        subscriptionInitialStatus: document.getElementById("sub-status").value,
+        pricingPlanReferenceCode: planRef,
+        customerReferenceCode: custRef,
+      };
+      const { ok, json } = await apiPost("/v2/subscription/initialize/with-customer", "", body);
+      const bodyOk = ok && json.status === "success";
+      showOut(out, json, bodyOk);
+      if (bodyOk && json.data) fillSubscriptionRefFromResponse(json.data);
+    });
+
+    document.getElementById("btn-sub-detail").addEventListener("click", async () => {
+      const out = document.getElementById("out-sub-detail");
+      const ref = getSubRefManage();
+      if (!ref) {
+        showOut(out, { error: "subscriptionReferenceCode girin." }, false);
+        return;
+      }
+      const path = "/v2/subscription/subscriptions/" + encodeURIComponent(ref);
+      const { ok, json } = await apiGet(path, "", undefined, { contentTypeJson: true });
+      showOut(out, json, ok && json.status === "success");
+    });
+
+    document.getElementById("btn-sub-activate").addEventListener("click", async () => {
+      const out = document.getElementById("out-sub-activate-cancel");
+      const ref = getSubRefManage();
+      if (!ref) {
+        showOut(out, { error: "subscriptionReferenceCode girin." }, false);
+        return;
+      }
+      const path = "/v2/subscription/subscriptions/" + encodeURIComponent(ref) + "/activate";
+      const { ok, json } = await apiPost(path, "", { subscriptionReferenceCode: ref });
+      showOut(out, json, ok && json.status === "success");
+    });
+
+    document.getElementById("btn-sub-cancel").addEventListener("click", async () => {
+      const out = document.getElementById("out-sub-activate-cancel");
+      const ref = getSubRefManage();
+      if (!ref) {
+        showOut(out, { error: "subscriptionReferenceCode girin." }, false);
+        return;
+      }
+      if (!window.confirm("Bu aboneliği iptal etmek istediğinize emin misiniz?")) return;
+      const path = "/v2/subscription/subscriptions/" + encodeURIComponent(ref) + "/cancel";
+      const { ok, json } = await apiPost(path, "", { subscriptionReferenceCode: ref });
+      showOut(out, json, ok && json.status === "success");
+    });
+
+    document.getElementById("btn-sub-retry").addEventListener("click", async () => {
+      const out = document.getElementById("out-sub-retry");
+      const orderRef = document.getElementById("retry-order-ref").value.trim();
+      if (!orderRef) {
+        showOut(out, { error: "referenceCode (orderReferenceCode) zorunlu." }, false);
+        return;
+      }
+      const { ok, json } = await apiPost("/v2/subscription/operation/retry", "", { referenceCode: orderRef });
+      showOut(out, json, ok && json.status === "success");
+    });
+
+    document.getElementById("btn-sub-upgrade").addEventListener("click", async () => {
+      const out = document.getElementById("out-sub-upgrade");
+      const ref = getSubRefManage();
+      const newPlan = document.getElementById("up-new-plan-ref").value.trim();
+      if (!ref) {
+        showOut(out, { error: "subscriptionReferenceCode girin." }, false);
+        return;
+      }
+      if (!newPlan) {
+        showOut(out, { error: "newPricingPlanReferenceCode zorunlu." }, false);
+        return;
+      }
+      const body = {
+        upgradePeriod: document.getElementById("up-period").value,
+        newPricingPlanReferenceCode: newPlan,
+        useTrial: document.getElementById("up-use-trial").checked,
+        resetRecurrenceCount: document.getElementById("up-reset-recurrence").checked,
+      };
+      const path = "/v2/subscription/subscriptions/" + encodeURIComponent(ref) + "/upgrade";
+      const { ok, json } = await apiPost(path, "", body);
+      const bodyOk = ok && json.status === "success";
+      showOut(out, json, bodyOk);
+      if (bodyOk && json.data) fillSubscriptionRefFromResponse(json.data);
+    });
+
+    document.getElementById("btn-card-update-init").addEventListener("click", async () => {
+      const out = document.getElementById("out-card-update");
+      const actions = document.getElementById("card-upd-actions");
+      const link = document.getElementById("card-upd-link");
+      if (actions) actions.style.display = "none";
+
+      let cust = document.getElementById("card-upd-cust").value.trim();
+      if (!cust) {
+        const fallback = document.getElementById("existing-cust-ref");
+        if (fallback && fallback.value.trim()) {
+          cust = fallback.value.trim();
+          document.getElementById("card-upd-cust").value = cust;
+        }
+      }
+      const cb = document.getElementById("card-upd-cb").value.trim();
+      if (!cb || !cust) {
+        showOut(out, { error: "callbackUrl ve customerReferenceCode zorunlu." }, false);
+        return;
+      }
+      const body = {
+        callbackUrl: cb,
+        customerReferenceCode: cust,
+        locale: document.getElementById("card-upd-locale").value,
+      };
+      let subOpt = document.getElementById("card-upd-sub").value.trim();
+      if (!subOpt) subOpt = getSubRefManage();
+      if (subOpt) body.subscriptionReferenceCode = subOpt;
+
+      const { ok, json } = await apiPost("/v2/subscription/card-update/checkoutform/initialize", "", body);
+      const bodyOk = ok && json.status === "success";
+      showOut(out, json, bodyOk);
+      if (!bodyOk || !link || !actions) return;
+
+      const token = json.token || "";
+      const payUrl = json.paymentPageUrl || json.payWithIyzicoPageUrl || "";
+      const tokenUrl = token ? "https://sandbox-cpp.iyzipay.com/?token=" + encodeURIComponent(token) : "";
+      if (payUrl) {
+        link.href = payUrl;
+        actions.style.display = "block";
+      } else if (tokenUrl) {
+        link.href = tokenUrl;
+        link.textContent = "Kart güncelleme sayfası (token) →";
+        actions.style.display = "block";
+      }
+    });
+
+    document.getElementById("btn-cust-list").addEventListener("click", async () => {
+      const out = document.getElementById("out-cust-list");
+      const page = Math.max(1, Number(document.getElementById("cust-list-page").value) || 1);
+      const count = Math.max(1, Number(document.getElementById("cust-list-count").value) || 20);
+      const params = new URLSearchParams({ page: String(page), count: String(count) });
+      const { ok, json } = await apiGet("/v2/subscription/customers", params.toString());
+      showOut(out, json, ok && json.status === "success");
+    });
+
+    document.getElementById("btn-cust-detail").addEventListener("click", async () => {
+      const out = document.getElementById("out-cust-detail");
+      const ref = getCustManageRef();
+      if (!ref) {
+        showOut(out, { error: "customerReferenceCode girin veya Adım 3’te mevcut müşteri ref doldurun." }, false);
+        return;
+      }
+      const path = "/v2/subscription/customers/" + encodeURIComponent(ref);
+      const { ok, json } = await apiGet(path, "", undefined, { contentTypeJson: true });
+      showOut(out, json, ok && json.status === "success");
+    });
+
+    document.getElementById("btn-cust-update").addEventListener("click", async () => {
+      const out = document.getElementById("out-cust-update");
+      const ref = getCustManageRef();
+      if (!ref) {
+        showOut(out, { error: "customerReferenceCode girin veya Adım 3’te mevcut müşteri ref doldurun." }, false);
+        return;
+      }
+      const body = buildCustomerUpdateBody();
+      if (!body || Object.keys(body).length === 0) {
+        showOut(out, { error: "En az bir alan doldurun (kimlik / iletişim veya fatura / kargo adresinden en az biri)." }, false);
+        return;
+      }
+      const path = "/v2/subscription/customers/" + encodeURIComponent(ref);
+      const { ok, json } = await apiPost(path, "", body);
+      showOut(out, json, ok && json.status === "success");
+    });
+
+    refreshPlanStepButtons();
+  </script>
+</body>
+</html>

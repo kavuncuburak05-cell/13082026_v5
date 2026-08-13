@@ -1,0 +1,38 @@
+═══════════════════════════════════════════════════════════
+         SON ADIM - DATABASE MIGRATION UYGULA
+═══════════════════════════════════════════════════════════
+
+1. Supabase Dashboard'a git:
+   https://supabase.com/dashboard/project/kesyjevgosbeixazakbw
+
+2. Sol menüden "SQL Editor" seç
+
+3. "New Query" butonuna tıkla
+
+4. Aşağıdaki SQL kodunu kopyala-yapıştır:
+
+─────────────────────────────────────────────────────────
+
+ALTER TABLE savatar_videos ADD COLUMN IF NOT EXISTS elai_video_id text;
+
+CREATE INDEX IF NOT EXISTS idx_savatar_videos_elai_video_id ON savatar_videos(elai_video_id);
+
+─────────────────────────────────────────────────────────
+
+5. "Run" (veya Ctrl+Enter) butonuna bas
+
+6. "Success" mesajını gör ✅
+
+7. Browser'ı refresh et (Ctrl+F5)
+
+8. TEST ET:
+   ✅ Savatar → Create Video
+   ✅ "From topic" seç
+   ✅ "Soft skill eğitimi" yaz
+   ✅ "Oluştur" butonuna bas
+   ✅ Video oluşturuluyor mesajı gelecek!
+   ✅ Videos sayfasına yönlendirilecek
+
+═══════════════════════════════════════════════════════════
+                    HAZIR! 🎉
+═══════════════════════════════════════════════════════════
